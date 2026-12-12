@@ -9,6 +9,8 @@ A Bachelor of Mechanical Engineering thesis project (Universiti Malaysia Perlis,
 
 📄 **Published research:** Hashim, M.S.M., Al Hamati, A.A., et al. (2019). *"Determination of Blind Spot Zone for Motorcycles."* IOP Conference Series: Materials Science and Engineering, 670, 012075.
 
+The paper reports the blind-spot zone study from this thesis, published with the supervisor's research group (author is second author). The Arduino prototype and the code in this repository are the author's thesis work.
+
 ---
 
 ## Table of Contents
@@ -39,13 +41,13 @@ Motorcycles are inherently subject to blind spots that rear-view mirrors cannot 
 1. Identify and map the precise blind spot zone dimensions around standard motorcycles.
 2. Develop an embedded hardware-software system using Arduino to detect objects within the mapped ranges.
 3. Integrate dual-side sensors for complete left and right blind spot coverage.
-4. Test and validate system functionality under real laboratory and field environments.
+4. Test and validate system functionality under laboratory conditions: a grid-based blind-spot study with real motorcycles, and bench testing of the detection system on a scale-model motorcycle.
 
 ---
 
 ## 🔄 Project Workflow
 
-The development follows a structured methodology from initial blind spot calculation to final field testing:
+The development follows a structured methodology from initial blind spot calculation to final prototype testing:
 
 <img width="462" height="501" alt="Project workflow flowchart: determine blind spot zone, design the data analysis program, prepare hardware, integrate, test, and iterate until functionality requirements are satisfied" src="https://github.com/user-attachments/assets/07e451b1-fe23-4be7-8bb1-fc8099a0d4be" />
 
@@ -78,7 +80,7 @@ The system utilizes dual HC-SR04 ultrasonic sensors mounted on both sides of the
 
 ## 🛵 Prototype & Scale Modeling
 
-Prior to full-scale testing, a functional scale model prototype was constructed to verify circuit operations, sensor range limits, and alarm logic triggering.
+The detection system was built and tested on a scale-model (toy) motorcycle to verify circuit operation, sensor range limits, and alarm logic. The thesis report documents testing on this scale model; testing on a full-size motorcycle on the road is listed under [Future Work](#-future-work).
 
 <img width="1268" height="1515" alt="Scale model prototype of a motorcycle with ultrasonic sensors and electronics mounted for bench testing" src="https://github.com/user-attachments/assets/864b0bf7-dedc-47ab-a73d-470e1b7b5748" />
 
@@ -86,15 +88,16 @@ Prior to full-scale testing, a functional scale model prototype was constructed 
 
 ## 🧪 Experimental Testing & Results
 
-Field testing was conducted in a controlled laboratory environment using real motorcycles placed on a grid-mapped surface to evaluate sensor coverage accuracy and real-time response times, across three riders of different heights (186 cm, 176 cm, 189 cm).
+**Blind-spot zone study.** Conducted in a controlled laboratory environment using three real motorcycles (110 cc, 115 cc and 200 cc) placed on a grid-mapped surface (500 × 500 mm cells, 36 cells per side). Eight volunteer riders between 172 cm and 189 cm sat on the motorcycles, and each grid cell was recorded as visible or not through the side mirror. The figure below shows an example with three riders (186 cm, 176 cm, 189 cm).
 
 <img width="1238" height="666" alt="Blind-spot zone mapping results on a grid-mapped surface, green squares marking the visible area and red squares marking the blind area, for three riders of different heights" src="https://github.com/user-attachments/assets/9a187c79-65d9-4346-bc0a-55f89f6caf20" />
 
 **Key findings:**
 
-- The blind-spot area averaged **2.441 m²** on both the left and right sides, consistent across all three test riders.
-- The system was validated through repeated lab trials, reliably triggering the buzzer and LED alerts within the mapped blind-spot zone.
-- Both research objectives — building the detection system and the accompanying warning system — were fully achieved.
+- Averaged over all rider/motorcycle test configurations in the thesis report (Table 3.1), the blind spot measured **2.441 m²** and **45.3°** on both the left and right sides, so the zone is symmetric.
+- Rider height and posture matter: on the 110 cc and 115 cc motorcycles the blind-spot area generally grows with rider height, while on the 200 cc motorcycle riders lean forward, which reduces it (a few outlier values appear in the data).
+- The detection prototype was tested in the lab on a scale-model motorcycle, and it triggered the buzzer and LED when an object entered the mapped zone.
+- Both research objectives, building the detection system and the accompanying warning system, were achieved at prototype level.
 
 ---
 
@@ -133,6 +136,8 @@ void calculateDistance(int echo, int trigger, int buzzer) {
 }
 ```
 
+An object closer than 100 cm triggers the alert; readings at or beyond 100 cm are ignored as out of range. The HC-SR04 itself can sense out to about 2 m, so 100 cm is a chosen alert threshold rather than the sensor limit.
+
 The full source is in [`blind_spot_detector.ino`](blind_spot_detector.ino).
 
 ---
@@ -161,6 +166,7 @@ The full source is in [`blind_spot_detector.ino`](blind_spot_detector.ino).
 .
 ├── blind_spot_detector.ino          # Arduino source code
 ├── Blind-Spot-Detection-Full-Report.pdf   # Full thesis report
+├── LICENSE                          # MIT license
 └── README.md
 ```
 
@@ -168,6 +174,7 @@ The full source is in [`blind_spot_detector.ino`](blind_spot_detector.ino).
 
 ## 🔭 Future Work
 
+- Test the detection system on a full-size motorcycle on the road.
 - Extend testing to more motorcycle types and sizes.
 - Study the effect of rider posture and mirror size on blind-spot coverage.
 - Explore native Arduino alarm/notification pipelines for a production-ready version.
