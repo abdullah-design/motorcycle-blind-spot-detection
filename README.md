@@ -3,19 +3,41 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Platform](https://img.shields.io/badge/Platform-Arduino-orange.svg)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B-green.svg)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen.svg)
+
+A Bachelor of Mechanical Engineering thesis project (Universiti Malaysia Perlis, 2019): an affordable, real-time blind-spot detection system for motorcycles, built on an Arduino Uno with dual ultrasonic sensors and audio/visual alerts.
+
+📄 **Published research:** Hashim, M.S.M., Al Hamati, A.A., et al. (2019). *"Determination of Blind Spot Zone for Motorcycles."* IOP Conference Series: Materials Science and Engineering, 670, 012075.
+
+---
+
+## Table of Contents
+
+- [Overview](#-overview)
+- [Key Objectives](#-key-objectives)
+- [Project Workflow](#-project-workflow)
+- [Circuit & Hardware Architecture](#-circuit--hardware-architecture)
+- [Prototype & Scale Modeling](#-prototype--scale-modeling)
+- [Experimental Testing & Results](#-experimental-testing--results)
+- [Code](#-code)
+- [Getting Started](#-getting-started)
+- [Repository Structure](#-repository-structure)
+- [Future Work](#-future-work)
+- [Author](#-author)
+- [License](#-license)
 
 ---
 
 ## 📌 Overview
 
-Motorcycles are inherently subject to blind spots that rear-view mirrors cannot cover, contributing significantly to lane-change accidents. This project presents an affordable, real-time **Blind Spot Detection (BSD) System** for motorcycles using an **Arduino Uno**, **Ultrasonic Sensors**, and **Audible/Visual Alerts** (buzzers and LEDs) to notify riders of approaching vehicles in critical zones.
+Motorcycles are inherently subject to blind spots that rear-view mirrors cannot cover, contributing significantly to lane-change accidents. This project presents an affordable, real-time **Blind Spot Detection (BSD) System** for motorcycles using an **Arduino Uno**, **ultrasonic sensors**, and **audible/visual alerts** (buzzers and LEDs) to notify riders of approaching vehicles in critical zones.
 
 ---
 
 ## 🎯 Key Objectives
 
 1. Identify and map the precise blind spot zone dimensions around standard motorcycles.
-2. Develop an embedded hardware-software system using Arduino to detect objects within detected ranges.
+2. Develop an embedded hardware-software system using Arduino to detect objects within the mapped ranges.
 3. Integrate dual-side sensors for complete left and right blind spot coverage.
 4. Test and validate system functionality under real laboratory and field environments.
 
@@ -25,7 +47,7 @@ Motorcycles are inherently subject to blind spots that rear-view mirrors cannot 
 
 The development follows a structured methodology from initial blind spot calculation to final field testing:
 
-<img width="462" height="501" alt="نن" src="https://github.com/user-attachments/assets/07e451b1-fe23-4be7-8bb1-fc8099a0d4be" />
+<img width="462" height="501" alt="Project workflow flowchart: determine blind spot zone, design the data analysis program, prepare hardware, integrate, test, and iterate until functionality requirements are satisfied" src="https://github.com/user-attachments/assets/07e451b1-fe23-4be7-8bb1-fc8099a0d4be" />
 
 1. **Determine Blind Spot Zone:** Mathematical and experimental layout of blind angles.
 2. **Design Data Analysis Program:** Algorithm development for distance measurement and filtering.
@@ -39,14 +61,18 @@ The development follows a structured methodology from initial blind spot calcula
 
 The system utilizes dual HC-SR04 ultrasonic sensors mounted on both sides of the motorcycle tail, wired to an Arduino Uno microcontroller with separate buzzers and a visual indicator LED.
 
-<img width="1173" height="1288" alt="يييي" src="https://github.com/user-attachments/assets/ade3e73f-78f4-470a-aa5c-c0bb747926e6" />
+<img width="1173" height="1288" alt="Circuit diagram simulated in Fritzing: Arduino Uno wired to two HC-SR04 ultrasonic sensors, two buzzers, and an indicator LED" src="https://github.com/user-attachments/assets/ade3e73f-78f4-470a-aa5c-c0bb747926e6" />
 
 ### Hardware Components
-* **Microcontroller:** Arduino Uno R3
-* **Distance Sensors:** 2× HC-SR04 Ultrasonic Sensors (Left & Right)
-* **Audio Alerts:** 2× Piezo Buzzers
-* **Visual Alert:** LED Light Indicator
-* **Power & Interconnects:** Breadboard, Jumper Wires, Resistors, 9V DC Power Supply
+
+| Component | Role |
+|---|---|
+| Arduino Uno R3 | Microcontroller |
+| 2× HC-SR04 Ultrasonic Sensors | Left & right distance sensing |
+| 2× Piezo Buzzers | Audible alert |
+| 1× LED | Visual alert |
+| Breadboard, jumper wires, resistors | Interconnects |
+| 9V DC power supply | Power |
 
 ---
 
@@ -54,24 +80,107 @@ The system utilizes dual HC-SR04 ultrasonic sensors mounted on both sides of the
 
 Prior to full-scale testing, a functional scale model prototype was constructed to verify circuit operations, sensor range limits, and alarm logic triggering.
 
-<img width="1268" height="1515" alt="ففففف" src="https://github.com/user-attachments/assets/864b0bf7-dedc-47ab-a73d-470e1b7b5748" />
+<img width="1268" height="1515" alt="Scale model prototype of a motorcycle with ultrasonic sensors and electronics mounted for bench testing" src="https://github.com/user-attachments/assets/864b0bf7-dedc-47ab-a73d-470e1b7b5748" />
 
 ---
 
-## 🧪 Experimental Testing & Setup
+## 🧪 Experimental Testing & Results
 
-Field testing was conducted in a controlled laboratory environment using real motorcycles placed on a grid-mapped surface to evaluate sensor coverage accuracy and real-time response times.
+Field testing was conducted in a controlled laboratory environment using real motorcycles placed on a grid-mapped surface to evaluate sensor coverage accuracy and real-time response times, across three riders of different heights (186 cm, 176 cm, 189 cm).
 
-<img width="1238" height="666" alt="يي" src="https://github.com/user-attachments/assets/9a187c79-65d9-4346-bc0a-55f89f6caf20" />
+<img width="1238" height="666" alt="Blind-spot zone mapping results on a grid-mapped surface, green squares marking the visible area and red squares marking the blind area, for three riders of different heights" src="https://github.com/user-attachments/assets/9a187c79-65d9-4346-bc0a-55f89f6caf20" />
+
+**Key findings:**
+
+- The blind-spot area averaged **2.441 m²** on both the left and right sides, consistent across all three test riders.
+- The system was validated through repeated lab trials, reliably triggering the buzzer and LED alerts within the mapped blind-spot zone.
+- Both research objectives — building the detection system and the accompanying warning system — were fully achieved.
+
 ---
 
-## 💻 Code Structure
+## 💻 Code
 
-The main control script is written in C++ for the Arduino environment. It measures pulse durations from both sensors and dynamically triggers audio-visual feedback based on proximity thresholds.
+The main control script (`blind_spot_detector.ino`) is written in C++ for the Arduino environment. It measures pulse durations from both ultrasonic sensors and dynamically triggers audio-visual feedback based on proximity thresholds.
 
 ```cpp
-// Sample Logic Overview
 void loop() {
-  calculateDistance(echoPin1, trigPin1, buzzerPin1); // Left Blind Spot
-  calculateDistance(echoPin2, trigPin2, buzzerPin2); // Right Blind Spot
+  calculateDistance(echoPin1, trigPin1, buzzerPin1); // Left blind spot
+  calculateDistance(echoPin2, trigPin2, buzzerPin2); // Right blind spot
 }
+
+void calculateDistance(int echo, int trigger, int buzzer) {
+  long duration, distance;
+
+  digitalWrite(trigger, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigger, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigger, LOW);
+
+  duration = pulseIn(echo, HIGH);
+  distance = (duration / 2) / 29.1; // Distance in cm
+
+  if (distance >= 100 || distance <= 0) {
+    Serial.println("Out of range");
+  } else {
+    tone(buzzer, 2000, 25);
+    digitalWrite(led, HIGH);
+    delay(100);
+    digitalWrite(led, LOW);
+    delay(100);
+    delay(distance * 10);
+  }
+}
+```
+
+The full source is in [`blind_spot_detector.ino`](blind_spot_detector.ino).
+
+---
+
+## 🚀 Getting Started
+
+1. Wire the hardware as shown in the [circuit diagram](#-circuit--hardware-architecture):
+
+   | Arduino Pin | Connects to |
+   |---|---|
+   | 13 / 12 | Left HC-SR04 (Trig / Echo) |
+   | 11 / 10 | Right HC-SR04 (Trig / Echo) |
+   | 6 | Left buzzer |
+   | 7 | Right buzzer |
+   | 8 | Indicator LED |
+
+2. Open [`blind_spot_detector.ino`](blind_spot_detector.ino) in the [Arduino IDE](https://www.arduino.cc/en/software).
+3. Select **Arduino Uno** as the board and the correct serial port.
+4. Upload the sketch. Open the Serial Monitor (9600 baud) to see live distance readings.
+
+---
+
+## 📁 Repository Structure
+
+```
+.
+├── blind_spot_detector.ino          # Arduino source code
+├── Blind-Spot-Detection-Full-Report.pdf   # Full thesis report
+└── README.md
+```
+
+---
+
+## 🔭 Future Work
+
+- Extend testing to more motorcycle types and sizes.
+- Study the effect of rider posture and mirror size on blind-spot coverage.
+- Explore native Arduino alarm/notification pipelines for a production-ready version.
+
+---
+
+## 👤 Author
+
+**Abdullah Al Hamati** — B.Eng Mechanical Engineering, Universiti Malaysia Perlis
+[GitHub](https://github.com/abdullah-design) · [LinkedIn](https://linkedin.com/in/abdullah-al-hamati-62a434232)
+
+---
+
+## 📄 License
+
+This project is licensed under the [MIT License](LICENSE).
